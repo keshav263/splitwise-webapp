@@ -13,11 +13,13 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import { useRouter } from "next/navigation";
 
 export default function page({ params }) {
 	const [isLoading, setIsLoading] = useState(false);
 	const [groupDetails, setGroupDetails] = useState({ name: "" });
 	const { groupId } = params;
+	const router = useRouter();
 	const [formData, setFormData] = useState({
 		name: "",
 		email: "",
@@ -64,9 +66,10 @@ export default function page({ params }) {
 
 			setIsLoading(false);
 			alert("You are added to the group");
+			router.replace("/");
 		} catch (error) {
 			setIsLoading(false);
-			alert("Something went wrong");
+			alert(error.response.data.message || "Something went wrong");
 			console.log(error);
 		}
 	};
@@ -97,6 +100,9 @@ export default function page({ params }) {
 					},
 					width: {
 						mobileXS: "100%",
+						mobileL: "70%",
+						tabletS: "70%",
+						tablet: "12rem",
 					},
 					objectFit: "cover",
 				}}
@@ -125,7 +131,7 @@ export default function page({ params }) {
 							color: "#fff",
 						},
 						"* fieldset": {
-							borderColor: "accent.main",
+							borderColor: "background.grey",
 						},
 					}}
 				/>
@@ -143,9 +149,9 @@ export default function page({ params }) {
 							<InputAdornment position="end">
 								<IconButton onClick={handleTogglePasswordVisibility}>
 									{formData.showPassword ? (
-										<VisibilityOffIcon />
+										<VisibilityOffIcon style={{ color: "#fff" }} />
 									) : (
-										<VisibilityIcon />
+										<VisibilityIcon style={{ color: "#fff" }} />
 									)}
 								</IconButton>
 							</InputAdornment>
@@ -156,7 +162,7 @@ export default function page({ params }) {
 							color: "#fff",
 						},
 						"* fieldset": {
-							borderColor: "accent.main",
+							borderColor: "background.grey",
 						},
 					}}
 				/>
