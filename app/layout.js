@@ -20,7 +20,7 @@ export const metadata = {
 		title: "Dutchkar - Simplify Expenses and Split Bills with Ease",
 		description:
 			"Manage and split expenses effortlessly with Dutchkar. Keep track of shared bills and simplify financial transactions with friends on this free and user-friendly platform.",
-		url: "https://www.dutchkar.com", // Replace with your actual website URL
+		url: "https://www.dutchkar.com",
 		siteName: "Dutchkar",
 		images: [
 			{
