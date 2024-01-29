@@ -161,7 +161,7 @@ export default function page({ params }) {
 					}}
 				/>
 				<Typography variant="body2">
-					Don't have a Splitiwise account?{" "}
+					Don't have a Dutchkar account?{" "}
 					<Typography
 						variant="body2"
 						component="a"

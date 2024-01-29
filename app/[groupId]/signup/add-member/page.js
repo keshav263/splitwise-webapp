@@ -196,7 +196,7 @@ export default function page({ params }) {
 					}}
 				/>
 				<Typography variant="body2">
-					Already have a Splitiwise account?{" "}
+					Already have a Dutchkar account?{" "}
 					<Typography
 						variant="body2"
 						component="a"
