@@ -14,9 +14,10 @@ import React, { useEffect, useState } from "react";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { useRouter } from "next/navigation";
-
+import CryptoJS from "crypto-js";
 export default function page({ params }) {
 	const [isLoading, setIsLoading] = useState(false);
+	const [decryptedGroupId, setDecryptedGroupId] = useState("");
 	const [groupDetails, setGroupDetails] = useState({ name: "" });
 	const { groupId } = params;
 	const router = useRouter();
@@ -30,7 +31,9 @@ export default function page({ params }) {
 	const getGroupDetails = async () => {
 		try {
 			setIsLoading(true);
-			const response = await axios.get(`/group/get-group-details/${groupId}`);
+			const response = await axios.get(
+				`/group/get-group-details/${decryptedGroupId}`
+			);
 			if (response.data.success) {
 				setGroupDetails(response.data.group);
 			}
@@ -75,9 +78,23 @@ export default function page({ params }) {
 	};
 
 	useEffect(() => {
-		getGroupDetails();
+		// find coupon from allCoupons
+		const decodedUrl = decodeURIComponent(groupId);
+		console.log({ decodedUrl });
+		const encryptedPayload = decodedUrl.replace(/\s/g, "+");
+		console.log({ encryptedPayload });
+		const decryptedBytes = CryptoJS.AES.decrypt(encryptedPayload, "breath.263");
+
+		const decryptedPayload = decryptedBytes.toString(CryptoJS.enc.Utf8);
+		console.log({ decryptedPayload });
+		setDecryptedGroupId(decryptedPayload);
 	}, []);
 
+	useEffect(() => {
+		if (decryptedGroupId) {
+			getGroupDetails();
+		}
+	}, [decryptedGroupId]);
 	if (isLoading) {
 		return <div>Loading...</div>;
 	}

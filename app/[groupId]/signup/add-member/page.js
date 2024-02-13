@@ -14,14 +14,16 @@ import React, { useEffect, useState } from "react";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { useRouter } from "next/navigation";
+import CryptoJS from "crypto-js";
 export default function page({ params }) {
 	const [isLoading, setIsLoading] = useState(false);
 	const [groupDetails, setGroupDetails] = useState({ name: "" });
+	const [decryptedGroupId, setDecryptedGroupId] = useState("");
 	const { groupId } = params;
 	const [formData, setFormData] = useState({
 		name: "",
 		email: "",
-		username: "",
+		phoneNumber: "",
 		password: "",
 		showPassword: false,
 	});
@@ -29,7 +31,9 @@ export default function page({ params }) {
 	const getGroupDetails = async () => {
 		try {
 			setIsLoading(true);
-			const response = await axios.get(`/group/get-group-details/${groupId}`);
+			const response = await axios.get(
+				`/group/get-group-details/${decryptedGroupId}`
+			);
 			if (response.data.success) {
 				setGroupDetails(response.data.group);
 			}
@@ -54,7 +58,7 @@ export default function page({ params }) {
 				email: formData.email,
 				password: formData.password,
 				name: formData.name,
-				username: formData.username,
+				phoneNumber: formData.phoneNumber,
 			});
 			console.log(response.data);
 
@@ -67,6 +71,7 @@ export default function page({ params }) {
 
 			setIsLoading(false);
 			alert("You are added to the group");
+
 			router.replace("/");
 		} catch (error) {
 			setIsLoading(false);
@@ -76,8 +81,23 @@ export default function page({ params }) {
 	};
 
 	useEffect(() => {
-		getGroupDetails();
+		// find coupon from allCoupons
+		const decodedUrl = decodeURIComponent(groupId);
+		console.log({ decodedUrl });
+		const encryptedPayload = decodedUrl.replace(/\s/g, "+");
+		console.log({ encryptedPayload });
+		const decryptedBytes = CryptoJS.AES.decrypt(encryptedPayload, "breath.263");
+
+		const decryptedPayload = decryptedBytes.toString(CryptoJS.enc.Utf8);
+		console.log({ decryptedPayload });
+		setDecryptedGroupId(decryptedPayload);
 	}, []);
+
+	useEffect(() => {
+		if (decryptedGroupId) {
+			getGroupDetails();
+		}
+	}, [decryptedGroupId]);
 
 	if (isLoading) {
 		return <div>Loading...</div>;
@@ -156,10 +176,10 @@ export default function page({ params }) {
 				/>
 
 				<TextField
-					label="Username"
+					label="Phone Number"
 					variant="outlined"
-					value={formData.username}
-					onChange={handleChange("username")}
+					value={formData.phoneNumber}
+					onChange={handleChange("phoneNumber")}
 					margin="normal"
 					fullWidth
 					sx={{
