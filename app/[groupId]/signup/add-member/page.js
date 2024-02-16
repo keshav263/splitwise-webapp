@@ -63,7 +63,7 @@ export default function page({ params }) {
 			console.log(response.data);
 
 			const newResponse = await axios.post("/group/add-member", {
-				groupId,
+				groupdId: decryptedGroupId,
 				userId: response.data.user._id,
 			});
 
