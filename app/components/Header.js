@@ -9,18 +9,16 @@ export default function Header() {
 			direction="row"
 			sx={{
 				justifyContent: "space-between",
-				px: { mobileXS: 2, tabletL: 12 },
 				py: 1,
-				position: "sticky",
-				top: 0,
-				left: 0,
+				// position: "sticky",
+				// top: 0,
+				// left: 0,
 				zIndex: 1000,
 				height: 100,
-				width: "100vw",
 				boxSizing: "border-box",
-				background: "background.grey",
-				backdropFilter: "blur(15.8px)",
-				WebkitBackdropFilter: "blur(15.8px)",
+				// background: "transparent",
+				// backdropFilter: "blur(15.8px)",
+				// WebkitBackdropFilter: "blur(15.8px)",
 			}}
 			alignItems={"center"}
 			overflow="hidden"
@@ -38,13 +36,36 @@ export default function Header() {
 					}}
 				>
 					<Image
-						src={"/logo.png"}
+						src={"/logo-black.jpg"}
 						sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 						alt="Dockete Logo"
 						fill
 					/>
 				</Box>
 			</Link>
+			<Stack
+				direction="row"
+				alignItems="center"
+				gap={2}
+				sx={{
+					display: { mobileXS: "none", tablet: "flex" },
+				}}
+			>
+				<Link
+					href="https://play.google.com/store/apps/details?id=com.breath_263.dutchkar&pcampaignid=web_share"
+					title="Dockete: Simple invoicing for everyone"
+					style={{ textDecoration: "none" }}
+				>
+					<Typography variant="accent">Download on play store</Typography>
+				</Link>
+				<Link
+					href="https://apps.apple.com/in/app/dutchkar/id6478379391"
+					title="Dockete: Simple invoicing for everyone"
+					style={{ textDecoration: "none" }}
+				>
+					<Typography variant="accent">Download on app store</Typography>
+				</Link>
+			</Stack>
 		</Stack>
 	);
 }
