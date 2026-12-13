@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# splitwise-webapp
 
-## Getting Started
+The web front end for a shared-expense app, built with Next.js and Material UI. It talks to splitwise-server, which holds the data. Users can join a group through an invite link, read the privacy policy and terms, and manage their account through emailed links.
 
-First, run the development server:
+## Status
 
-```bash
+A personal project built to learn full-stack development. It is not deployed as a public service.
+
+## Pages
+
+- **Home (/):** landing page
+- **Groups:** /[groupId]/login/add-member and /[groupId]/signup/add-member let a person join a group from an invite link
+- **Accounts:** /accounts/change-password/[userId]/[token] and /accounts/delete-account/[userId]/[token] are opened from the links in the emails the server sends. /accounts/delete-account is the page for requesting deletion
+- **Other:** /contact-us, /privacy-policy, /terms and /download-now
+
+## Stack
+
+- Next.js 13 with the App Router
+- React 18
+- Material UI 5, with a shared theme in app/theme
+- axios for requests to the server
+
+## Configuration
+
+Set NEXT_PUBLIC_SERVER_URL to the base URL of splitwise-server, for example http://localhost:5001. The value is visible in the browser, so it should contain no secrets.
+
+## Running it
+
+You need Node.js and a running splitwise-server.
+
+~~~
+npm install
+export NEXT_PUBLIC_SERVER_URL=http://localhost:5001
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+~~~
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app runs at http://localhost:3000 by default. For a production build, run npm run build and then npm start.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Notes
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- The account links in emails rely on the server's CLIENT_URI setting. It has to point to this app.
